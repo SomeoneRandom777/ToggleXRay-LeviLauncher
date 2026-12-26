@@ -52,17 +52,6 @@ bool ToggleXRayMod::enable() {
     getSelf().getLogger().info("ToggleXRay enabled without ModMenu");
     return true;
 }
-
-    if (!registered) {
-        getSelf().getLogger().error("Could not register Toggle X-Ray in the Mod Menu");
-        return false;
-    }
-
-    getSelf().getLogger().info("Toggle X-Ray menu module registered");
-    getSelf().getLogger().warn("Ore rendering hook is not installed yet; the menu/configuration works, but blocks are not transparent yet");
-    return true;
-}
-
 bool ToggleXRayMod::disable() {
     pl::modmenu::unregisterModule(kModuleId);
     getSelf().getLogger().info("Toggle X-Ray module unregistered");
