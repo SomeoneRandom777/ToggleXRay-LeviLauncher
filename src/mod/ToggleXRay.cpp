@@ -49,22 +49,9 @@ bool ToggleXRayMod::load() {
 }
 
 bool ToggleXRayMod::enable() {
-    const bool registered = pl::modmenu::ModuleBuilder(
-        std::string(kModuleId), "Toggle X-Ray")
-        .modId(getSelf().getId())
-        .description("Toggle the ore-visibility module and choose which ores it targets.")
-        .defaultEnabled(mConfig.enabled)
-        .onToggle(onModuleToggle)
-        .config("diamond", "Diamond Ore", pl::modmenu::ConfigType::Toggle, asMenuBool(mConfig.diamond))
-        .config("emerald", "Emerald Ore", pl::modmenu::ConfigType::Toggle, asMenuBool(mConfig.emerald))
-        .config("gold", "Gold Ore", pl::modmenu::ConfigType::Toggle, asMenuBool(mConfig.gold))
-        .config("iron", "Iron Ore", pl::modmenu::ConfigType::Toggle, asMenuBool(mConfig.iron))
-        .config("copper", "Copper Ore", pl::modmenu::ConfigType::Toggle, asMenuBool(mConfig.copper))
-        .config("redstone", "Redstone Ore", pl::modmenu::ConfigType::Toggle, asMenuBool(mConfig.redstone))
-        .config("lapis", "Lapis Lazuli Ore", pl::modmenu::ConfigType::Toggle, asMenuBool(mConfig.lapis))
-        .config("coal", "Coal Ore", pl::modmenu::ConfigType::Toggle, asMenuBool(mConfig.coal))
-        .onConfigChanged(onConfigChanged)
-        .registerModule();
+    getSelf().getLogger().info("ToggleXRay enabled without ModMenu");
+    return true;
+}
 
     if (!registered) {
         getSelf().getLogger().error("Could not register Toggle X-Ray in the Mod Menu");
