@@ -49,7 +49,16 @@ bool ToggleXRayMod::load() {
 }
 
 bool ToggleXRayMod::enable() {
-    getSelf().getLogger().info("ToggleXRay enabled without ModMenu");
+    const bool registered = pl::modmenu::ModuleBuilder(
+        "toggle_xray.test",
+        "ToggleXRay Test"
+    ).registerModule();
+
+    getSelf().getLogger().info(
+        "Minimal module registration: {}",
+        registered ? "SUCCESS" : "FAILED"
+    );
+
     return true;
 }
 bool ToggleXRayMod::disable() {
