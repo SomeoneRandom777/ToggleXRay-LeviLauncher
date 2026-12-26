@@ -25,14 +25,26 @@ function Resolve-NdkHome {
     throw "Android NDK not found. Set ANDROID_HOME or ANDROID_NDK_HOME."
 }
 
+
 function Invoke-ConfigGeneration {
     $dir = Join-Path $repoRoot "$BuildRoot-config"
-    cmake -S $repoRoot -B $dir -G $Generator
+
+    cmake -S $repoRoot -B $dir -G $Generator | Out-Host
     if ($LASTEXITCODE -ne 0) { throw "CMake config step failed" }
-    cmake --build $dir --target levi_generate_config
+
+    cmake --build $dir --target levi_generate_config | Out-Host
     if ($LASTEXITCODE -ne 0) { throw "Config generation failed" }
-    return ((Resolve-Path (Join-Path $dir "generated-config")).Path -replace "\\", "/")
+
+    $generatedDir = Join-Path $dir "generated-config"
+
+    if (!(Test-Path (Join-Path $generatedDir "config.json")) -or
+        !(Test-Path (Join-Path $generatedDir "config.schema.json"))) {
+        throw "Generated configuration files were not created"
+    }
+
+    return ((Resolve-Path $generatedDir).Path -replace "\\", "/")
 }
+
 
 function Invoke-ModBuild([string]$TargetAbi) {
     $ndk = Resolve-NdkHome
